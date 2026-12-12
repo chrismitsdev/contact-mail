@@ -1,0 +1,46 @@
+{
+  "name": "@chrismitsdev/contact-mail",
+  "version": "1.0.0",
+  "description": "Shared contact form mailer: Resend sending, bot and spam checks, Redis rate limiting",
+  "author": "chrismitsdev",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrismitsdev/contact-mail.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./upstash": "./src/upstash.ts"
+  },
+  "files": ["src", "!src/**/*.test.ts"],
+  "scripts": {
+    "hooks": "husky",
+    "typecheck": "tsc",
+    "lint": "biome check",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "clean": "rimraf node_modules"
+  },
+  "peerDependencies": {
+    "@upstash/redis": "^1.41.1",
+    "resend": "^6.43.0"
+  },
+  "peerDependenciesMeta": {
+    "@upstash/redis": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "@upstash/redis": "^1.41.1",
+    "husky": "^9.1.7",
+    "resend": "^6.43.0",
+    "rimraf": "^6.1.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.28.0"
+}

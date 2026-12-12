@@ -1,0 +1,16 @@
+# Runs this repo's `check` script (see package.json) before every push.
+# Any failing step aborts the push.
+
+echo ""
+echo "✋ Checking before pushing..."
+echo ""
+
+pnpm check || {
+  echo ""
+  echo "❌ Checks failed. Push aborted."
+  exit 1
+}
+
+echo ""
+echo "✅ All checks passed. Pushing..."
+echo ""
