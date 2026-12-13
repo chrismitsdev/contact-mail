@@ -1,5 +1,10 @@
 import {describe, expect, it} from 'vitest'
-import {HONEYPOT_FIELD, isBotSubmission, STARTED_AT_FIELD} from './bot'
+import {
+  botSignal,
+  HONEYPOT_FIELD,
+  isBotSubmission,
+  STARTED_AT_FIELD
+} from './bot'
 
 const form = (fields: Record<string, string>) => {
   const data = new FormData()
@@ -26,5 +31,33 @@ describe('isBotSubmission', () => {
 
   it('accepts a missing start time (no JavaScript)', () => {
     expect(isBotSubmission(form({[HONEYPOT_FIELD]: ''}), now)).toBe(false)
+  })
+})
+
+describe('botSignal', () => {
+  it('names a filled honeypot', () => {
+    expect(botSignal(form({[HONEYPOT_FIELD]: 'x.com'}), now)).toBe('honeypot')
+  })
+
+  it('names the honeypot first when both traps are hit', () => {
+    const data = form({
+      [HONEYPOT_FIELD]: 'x.com',
+      [STARTED_AT_FIELD]: String(now - 1500)
+    })
+    expect(botSignal(data, now)).toBe('honeypot')
+  })
+
+  it('names a form sent within 3 seconds', () => {
+    const data = form({[STARTED_AT_FIELD]: String(now - 1500)})
+    expect(botSignal(data, now)).toBe('too-fast')
+  })
+
+  it('accepts a form sent at exactly 3 seconds', () => {
+    const data = form({[STARTED_AT_FIELD]: String(now - 3000)})
+    expect(botSignal(data, now)).toBeNull()
+  })
+
+  it('accepts a whitespace-only honeypot and a missing start time', () => {
+    expect(botSignal(form({[HONEYPOT_FIELD]: '  '}), now)).toBeNull()
   })
 })

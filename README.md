@@ -12,7 +12,7 @@ templates. This package does what should behave the same everywhere.
 TypeScript source, no build step. Install from git, pinned to a tag:
 
 ```json
-"@chrismitsdev/contact-mail": "github:chrismitsdev/contact-mail#v1.1.0",
+"@chrismitsdev/contact-mail": "github:chrismitsdev/contact-mail#v1.2.0",
 "@upstash/redis": "^1.41.1",
 "resend": "^6.43.0"
 ```
@@ -69,11 +69,14 @@ export const contactMailer = createContactMailer({
 
 ```ts
 // In the server action
-import {clientIp, isBotSubmission, isSpamLike} from '@chrismitsdev/contact-mail'
+import {botSignal, clientIp, isSpamLike} from '@chrismitsdev/contact-mail'
 import {headers} from 'next/headers'
 
-if (isBotSubmission(formData)) return successState // fake success
+const signal = botSignal(formData)
+if (signal === 'honeypot') return successState // fake success: only bots
 // …Valibot schema, with check((text) => !isSpamLike(text), <message>) …
+// Validation errors first, so an empty form sent quickly still shows them
+if (signal === 'too-fast') return tooFastState // "wait a moment, try again"
 const result = await contactMailer.send({
   ip: clientIp(await headers()),
   replyTo: data.email,
@@ -84,7 +87,7 @@ const result = await contactMailer.send({
 // result: {ok: true} | {ok: false, reason: 'rate-limited' | 'config-error' | 'send-error'}
 ```
 
-The form needs the bot traps `isBotSubmission` checks. Render
+The form needs the bot traps `botSignal` checks. Render
 `ContactHoneypot` once inside the `<form>` (any React 19 app; it's a client
 component with no styling dependencies):
 
@@ -108,8 +111,9 @@ It renders two fields:
   order and hidden from screen readers and password managers. Only bots fill
   it in.
 - `STARTED_AT_FIELD` (`startedAt`): set to `Date.now()` in an effect once the
-  form is on screen. Sends under 3 seconds later are bots. Missing (no
-  JavaScript) is allowed.
+  form is on screen. Sends under 3 seconds later are `'too-fast'`: usually
+  bots, but autofill can be that quick, so the visitor is asked to try again
+  rather than given a fake success. Missing (no JavaScript) is allowed.
 
 And a test that the prefix matches the package name:
 

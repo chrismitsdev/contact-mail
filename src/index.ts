@@ -1,4 +1,10 @@
-export {HONEYPOT_FIELD, isBotSubmission, STARTED_AT_FIELD} from './bot'
+export {
+  type BotSignal,
+  botSignal,
+  HONEYPOT_FIELD,
+  isBotSubmission,
+  STARTED_AT_FIELD
+} from './bot'
 export {clientIp} from './client-ip'
 export {
   type ContactAddresses,

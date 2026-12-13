@@ -8,9 +8,10 @@ Read `README.md` first: what the package does, its API and behaviour.
   once the sites move to the new tag. Keep the API backwards compatible
   within a major version.
 - **Never lose a real enquiry.** When unsure, send: Redis failing, a missing
-  start time (no JavaScript) and borderline content all go through. Bots get
-  a fake success; real problems get an error result, never an exception and
-  never a fake success.
+  start time (no JavaScript) and borderline content all go through. Only a
+  filled honeypot gets a fake success; a too-fast send gets a "try again"
+  error (it can be a person using autofill). Real problems get an error
+  result, never an exception and never a fake success.
 - **Content filter:** add only phrases a guest or customer wouldn't write.
   Every new pattern needs a spam example and a real-enquiry counter-example
   in `spam.test.ts` (Greek and English).

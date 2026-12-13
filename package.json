@@ -1,6 +1,6 @@
 {
   "name": "@chrismitsdev/contact-mail",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Shared contact form mailer: Resend sending, bot and spam checks, Redis rate limiting",
   "author": "chrismitsdev",
   "license": "ISC",
