@@ -1,6 +1,6 @@
 {
   "name": "@chrismitsdev/contact-mail",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared contact form mailer: Resend sending, bot and spam checks, Redis rate limiting",
   "author": "chrismitsdev",
   "license": "ISC",
@@ -12,9 +12,10 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./upstash": "./src/upstash.ts"
+    "./upstash": "./src/upstash.ts",
+    "./react": "./src/react.tsx"
   },
-  "files": ["src", "!src/**/*.test.ts"],
+  "files": ["src", "!src/**/*.test.ts", "!src/**/*.test.tsx"],
   "scripts": {
     "hooks": "husky",
     "typecheck": "tsc",
@@ -25,18 +26,26 @@
   },
   "peerDependencies": {
     "@upstash/redis": "^1.41.1",
+    "react": "^19.0.0",
     "resend": "^6.43.0"
   },
   "peerDependenciesMeta": {
     "@upstash/redis": {
+      "optional": true
+    },
+    "react": {
       "optional": true
     }
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@upstash/redis": "^1.41.1",
     "husky": "^9.1.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "resend": "^6.43.0",
     "rimraf": "^6.1.4",
     "typescript": "^7.0.2",

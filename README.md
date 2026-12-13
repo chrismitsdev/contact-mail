@@ -12,17 +12,22 @@ templates. This package does what should behave the same everywhere.
 TypeScript source, no build step. Install from git, pinned to a tag:
 
 ```json
-"@chrismitsdev/contact-mail": "github:chrismitsdev/contact-mail#v1.0.0",
+"@chrismitsdev/contact-mail": "github:chrismitsdev/contact-mail#v1.1.0",
 "@upstash/redis": "^1.41.1",
 "resend": "^6.43.0"
 ```
 
 `resend` and `@upstash/redis` are peer dependencies, so the site's Renovate
-keeps them current. In `next.config.ts`:
+keeps them current (`react` too, for `ContactHoneypot`). In `next.config.ts`:
 
 ```ts
 transpilePackages: ['@chrismitsdev/contact-mail']
 ```
+
+Outside Next.js the mailer needs a server-side runtime that compiles
+TypeScript from `node_modules` (e.g. a Vercel Function or a Hono server); it
+holds the Resend and Redis secrets, so it never runs in the browser. Off
+Vercel there's no `VERCEL_ENV`, so pass `env` to set the environment.
 
 ## Environment variables
 
@@ -79,10 +84,29 @@ const result = await contactMailer.send({
 // result: {ok: true} | {ok: false, reason: 'rate-limited' | 'config-error' | 'send-error'}
 ```
 
-The form needs two hidden fields:
+The form needs the bot traps `isBotSubmission` checks. Render
+`ContactHoneypot` once inside the `<form>` (any React 19 app; it's a client
+component with no styling dependencies):
 
-- `HONEYPOT_FIELD` (`website`): an input placed off-screen with
-  `tabIndex={-1}` and `autoComplete='off'`. Only bots fill it in.
+```tsx
+import {ContactHoneypot} from '@chrismitsdev/contact-mail/react'
+
+function ContactForm() {
+  // …useActionState…
+  return (
+    <form action={formAction}>
+      <ContactHoneypot />
+      {/* …the form's own fields… */}
+    </form>
+  )
+}
+```
+
+It renders two fields:
+
+- `HONEYPOT_FIELD` (`website`): an input placed off-screen, out of the tab
+  order and hidden from screen readers and password managers. Only bots fill
+  it in.
 - `STARTED_AT_FIELD` (`startedAt`): set to `Date.now()` in an effect once the
   form is on screen. Sends under 3 seconds later are bots. Missing (no
   JavaScript) is allowed.
