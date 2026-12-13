@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>chrismitsdev/renovate-config"]
+  "extends": ["github>chrismitsdev/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Library peer ranges: keep the lower bound, widen only for new majors",
+      "matchDepTypes": ["peerDependencies"],
+      "rangeStrategy": "widen"
+    }
+  ]
 }
