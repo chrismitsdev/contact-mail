@@ -5,6 +5,21 @@
 // Only phrases that a guest or customer wouldn't write. Single everyday words
 // ("service", "offer", "instagram", "content") are left out on purpose: they
 // appear in real enquiries ("Is breakfast service included?")
+//
+// Pitches also arrive machine-translated into Greek, so there are Greek
+// patterns too. They're matched against the text without accents (see
+// `plain`) and written without accents. JavaScript's `\b` only knows ASCII
+// letters, so Greek patterns use `greek()` for word boundaries instead.
+
+/** Case-insensitive pattern with word boundaries that work for Greek */
+function greek(source: string): RegExp {
+  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${source})(?![\\p{L}\\p{N}])`, 'iu')
+}
+
+/** Lowercase, without accents (ή → η, ϊ → ι), so patterns needn't list them */
+function plain(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
 
 /** Any one of these marks a message as spam */
 const SPAM_PHRASES: RegExp[] = [
@@ -41,7 +56,10 @@ const SPAM_PHRASES: RegExp[] = [
   /\btinyurl\b/i,
   // Misc
   /\bweight loss\b/i,
-  /\bcrypto(currency)? (investment|trading)\b/i
+  /\bcrypto(currency)? (investment|trading)\b/i,
+  // Greek: "more / new customers", "first page of Google"
+  greek('(περισσοτερους|νεους) πελατες'),
+  greek('(πρωτη σελιδα|πρωτες θεσεις) (στο|του) google')
 ]
 
 /** Weak signals, each harmless alone. Politeness (greeting, "interested
@@ -50,18 +68,33 @@ const SPAM_PHRASES: RegExp[] = [
 const POLITE_SIGNALS: RegExp[] = [
   /^\s*(hi|hello|hey|dear)\b/i, // generic greeting at the start
   /\b(let me know|mind if i|interested in|send you|show you|quick call)\b/i,
-  /\b(kind |best )?regards\b/i // email sign-off
+  /\b(kind |best )?regards\b/i, // email sign-off
+  // Greek greeting at the start, sign-off, "contact us (directly)"
+  /^\s*(χαιρετε|καλησπερα|καλημερα|γεια σας|αγαπητ\p{L}*)(?![\p{L}\p{N}])/iu,
+  greek('με εκτιμηση|με φιλικους χαιρετισμους'),
+  greek('επικοινωνηστε (απευθειας )?μαζι (μας|μου)')
 ]
 const SALES_SIGNALS: RegExp[] = [
   /\b(grow|boost|advertis\w*|promot\w*|followers|traffic|seo|leads)\b/i,
-  /https?:\/\//i // a link
+  /https?:\/\//i, // a link
+  /\bwa\.me\//i, // a WhatsApp "chat with me" link
+  // AI visibility pitches; "Google" alone is left out ("found you on Google")
+  greek(
+    'chatgpt|τεχνητ\\p{L}* νοημοσυν\\p{L}*|ai (search|platforms?|visibility)'
+  ),
+  // Greek: "your business / customers / sales", promotion, ads, "visit our
+  // website". About *your* business: a guest writes about their own visit
+  greek(
+    '(επιχειρηση|επιχειρησεις|πελατες|πωλησεις) σας|προβολ\\p{L}*|διαφημισ\\p{L}*|επισκε(φ|π)θειτε την ιστοσελιδα μας'
+  )
 ]
 
 const SIGNAL_THRESHOLD = 3
 /** More links than this is spam regardless of wording */
 const MAX_LINKS = 2
 
-export function isSpamLike(text: string): boolean {
+export function isSpamLike(input: string): boolean {
+  const text = plain(input)
   if (SPAM_PHRASES.some((phrase) => phrase.test(text))) return true
 
   const links = text.match(/https?:\/\//gi)?.length ?? 0

@@ -8,7 +8,13 @@ describe('isSpamLike', () => {
     'Hello, I noticed your site. Mind if I send you a proposal to grow your followers? Best regards, Tom',
     'Check https://a.example https://b.example https://c.example',
     'Great deals here: bit.ly/xyz',
-    'Click here to see the results'
+    'Click here to see the results',
+    // Machine-translated Greek pitch (christmas-lighthouse, 2026-12-14)
+    'Χαίρετε, Όταν πιθανοί πελάτες κάνουν αναζήτηση στο Google ή ζητούν από το ChatGPT να τους προτείνει μια επιχείρηση που προσφέρει προϊόντα ή υπηρεσίες όπως τα δικά σας, εμφανίζεται η επιχείρησή σας ανάμεσα στα αποτελέσματα που βλέπουν; Στη Velveteen βοηθάμε τις επιχειρήσεις να βελτιώσουν την προβολή τους στο Google και στις πλατφόρμες τεχνητής νοημοσύνης, να προσεγγίσουν πιθανούς πελάτες και να μετατρέψουν αυτή την προβολή σε νέες επιχειρηματικές ευκαιρίες. Μάθετε πώς οι υπηρεσίες μας μπορούν να σας βοηθήσουν να προσελκύσετε περισσότερους πελάτες: Επισκεφθείτε την ιστοσελίδα μας: https://velveteen.us Ή επικοινωνήστε απευθείας μαζί μας μέσω WhatsApp: https://wa.me/13026000801 Με εκτίμηση, Duarte Braga Velveteen SaaS, LLC info@velveteen.us',
+    // The same pitch without the "more customers" phrase: caught by signals
+    'Χαίρετε, εμφανίζεται η επιχείρησή σας στο ChatGPT; Επισκεφθείτε την ιστοσελίδα μας. Με εκτίμηση, Duarte',
+    'ΠΕΡΙΣΣΟΤΕΡΟΥΣ ΠΕΛΑΤΕΣ για την επιχείρηση!',
+    'Hello, want your hotel recommended by ChatGPT? Chat on wa.me/123. Regards'
   ])('flags pitches: %s', (text) => {
     expect(isSpamLike(text)).toBe(true)
   })
@@ -20,7 +26,14 @@ describe('isSpamLike', () => {
     "Hello, I'm interested in booking the apartment for August. Kind regards, Maria",
     'Καλησπέρα, υπάρχει διαθεσιμότητα για το Σαββατοκύριακο;',
     'Can we pay by card? The listing on https://www.booking.com says cash only.',
-    'Θα θέλαμε να κλείσουμε πάρτι γενεθλίων για 15 παιδιά, τι πακέτα προσφέρετε;'
+    'Θα θέλαμε να κλείσουμε πάρτι γενεθλίων για 15 παιδιά, τι πακέτα προσφέρετε;',
+    'Hello, I found you on Google, are you open on Sunday? Kind regards, Nikos',
+    'Καλησπέρα, θα ήθελα να ρωτήσω αν είστε ανοιχτά την Κυριακή. Με εκτίμηση, Μαρία',
+    'Καλημέρα σας, είμαστε εταιρεία και θέλουμε εκδήλωση για τους υπαλλήλους μας. Επικοινωνήστε μαζί μου στο 6971234567. Με εκτίμηση, Γιώργος',
+    'Γεια σας, στην ιστοσελίδα σας είδα την τιμή, ισχύει και για παιδιά; Ευχαριστώ',
+    'Χαίρετε, μπορώ να σας στείλω μήνυμα στο WhatsApp; Με φιλικούς χαιρετισμούς',
+    'Υπάρχει προβολή ταινίας για παιδιά τα Χριστούγεννα;',
+    'Καλησπέρα, θα έρθουμε με 4 άτομα, η τιμή ανά άτομο είναι 10€;'
   ])('lets real enquiries through: %s', (text) => {
     expect(isSpamLike(text)).toBe(false)
   })
