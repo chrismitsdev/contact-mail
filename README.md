@@ -12,7 +12,7 @@ templates. This package does what should behave the same everywhere.
 TypeScript source, no build step. Install from git, pinned to a tag:
 
 ```json
-"@chrismitsdev/contact-mail": "github:chrismitsdev/contact-mail#v1.2.1",
+"@chrismitsdev/contact-mail": "github:chrismitsdev/contact-mail#v1.2.2",
 "@upstash/redis": "^1.41.1",
 "resend": "^6.43.0"
 ```

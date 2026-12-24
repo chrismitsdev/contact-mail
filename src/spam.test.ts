@@ -14,7 +14,12 @@ describe('isSpamLike', () => {
     // The same pitch without the "more customers" phrase: caught by signals
     'Χαίρετε, εμφανίζεται η επιχείρησή σας στο ChatGPT; Επισκεφθείτε την ιστοσελίδα μας. Με εκτίμηση, Duarte',
     'ΠΕΡΙΣΣΟΤΕΡΟΥΣ ΠΕΛΑΤΕΣ για την επιχείρηση!',
-    'Hello, want your hotel recommended by ChatGPT? Chat on wa.me/123. Regards'
+    'Hello, want your hotel recommended by ChatGPT? Chat on wa.me/123. Regards',
+    // AI visibility pitch (magnus-bnb, 2026-12-24)
+    "Hi, When customers ask AI for a business like yours, would you want to be the first name they find? If yes, reply YES and I'll send you more information. Also, a free test is available for new customers. Warm regards, Kaylene If you're not interested, reply \"unsubscribe\" and I'll take you off my list right away.",
+    // The same pitch without the mailing-list wording: caught by signals
+    'Hi, When customers ask AI for a business like yours, would you want to be the first name they find? I can send you more information. Warm regards, Kaylene',
+    'Not interested? We will remove you from our mailing list.'
   ])('flags pitches: %s', (text) => {
     expect(isSpamLike(text)).toBe(true)
   })
@@ -33,7 +38,12 @@ describe('isSpamLike', () => {
     'Γεια σας, στην ιστοσελίδα σας είδα την τιμή, ισχύει και για παιδιά; Ευχαριστώ',
     'Χαίρετε, μπορώ να σας στείλω μήνυμα στο WhatsApp; Με φιλικούς χαιρετισμούς',
     'Υπάρχει προβολή ταινίας για παιδιά τα Χριστούγεννα;',
-    'Καλησπέρα, θα έρθουμε με 4 άτομα, η τιμή ανά άτομο είναι 10€;'
+    'Καλησπέρα, θα έρθουμε με 4 άτομα, η τιμή ανά άτομο είναι 10€;',
+    'Hi, is the room free on 3 May? If so, please reply yes and I will book. Regards, Anna',
+    'Hello, I asked AI for a quiet place to stay and it suggested you. Can you let me know your prices? Regards, Tom',
+    'Could you add me to the waiting list for August?',
+    'Hello, I run a business like yours in Crete and would like to book two nights. Best regards, Eleni',
+    'I subscribed to your newsletter, can you take me off the list?'
   ])('lets real enquiries through: %s', (text) => {
     expect(isSpamLike(text)).toBe(false)
   })

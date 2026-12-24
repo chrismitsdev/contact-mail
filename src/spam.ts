@@ -51,6 +51,9 @@ const SPAM_PHRASES: RegExp[] = [
   /\bsee the results\b/i,
   /\bact now\b/i,
   /\brisk-free\b/i,
+  // Mailing-list wording. "Reply yes" is left out: guests write it too
+  /\bunsubscribe\b/i,
+  /\b(take|remove) you (off|from) (my|our|the) (\w+ )?list\b/i,
   // Link shorteners
   /\b(ow|cutt|t|bit)\.ly\b/i,
   /\btinyurl\b/i,
@@ -78,6 +81,9 @@ const SALES_SIGNALS: RegExp[] = [
   /\b(grow|boost|advertis\w*|promot\w*|followers|traffic|seo|leads)\b/i,
   /https?:\/\//i, // a link
   /\bwa\.me\//i, // a WhatsApp "chat with me" link
+  // "For a business like yours", "when customers ask AI"
+  /\bfor (a business|businesses) like yours\b/i,
+  /\b(customers|clients|people) (ask|asking|use|using) ai\b/i,
   // AI visibility pitches; "Google" alone is left out ("found you on Google")
   greek(
     'chatgpt|τεχνητ\\p{L}* νοημοσυν\\p{L}*|ai (search|platforms?|visibility)'
