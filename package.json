@@ -46,7 +46,7 @@
     "husky": "^9.1.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "resend": "^6.51.1",
+    "resend": "^6.51.2",
     "rimraf": "^6.1.6",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
