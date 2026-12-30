@@ -41,6 +41,9 @@ const SPAM_PHRASES: RegExp[] = [
   // SEO, content and social pitches
   /\bseo (services|agency|expert|package)\b/i,
   /\bsearch (engine )?ranking\b/i,
+  /\bwebsite(['’]s)? rankings?\b/i,
+  /\bbacklinks?\b/i,
+  /\blink[- ]building\b/i,
   /\b(author|write) blog posts\b/i,
   /\bsocial channels\b/i,
   /\bmore followers\b/i,
@@ -57,12 +60,16 @@ const SPAM_PHRASES: RegExp[] = [
   // Link shorteners
   /\b(ow|cutt|t|bit)\.ly\b/i,
   /\btinyurl\b/i,
+  // Bulk-mail tracking link with the recipient's domain: "?site=example.com"
+  /[?&](site|domain|website)=[\w-]+(\.[\w-]+)+/i,
   // Misc
   /\bweight loss\b/i,
   /\bcrypto(currency)? (investment|trading)\b/i,
-  // Greek: "more / new customers", "first page of Google"
+  // Greek: "more / new customers", "first page of Google", "your website's
+  // ranking"
   greek('(περισσοτερους|νεους) πελατες'),
-  greek('(πρωτη σελιδα|πρωτες θεσεις) (στο|του) google')
+  greek('(πρωτη σελιδα|πρωτες θεσεις) (στο|του) google'),
+  greek('καταταξη (της ιστοσελιδας|του ιστοτοπου|του site) σας')
 ]
 
 /** Weak signals, each harmless alone. Politeness (greeting, "interested
