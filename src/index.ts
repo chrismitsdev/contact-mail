@@ -22,6 +22,7 @@ export {
   type SendEnquiry,
   type SendResult
 } from './mailer'
+export {isValidPhone, normalizePhone} from './phone'
 export {
   CONFIRMATION_LIMITS,
   type CounterStore,

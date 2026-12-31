@@ -12,7 +12,7 @@ templates. This package does what should behave the same everywhere.
 TypeScript source, no build step. Install from git, pinned to a tag:
 
 ```json
-"@chrismitsdev/contact-mail": "github:chrismitsdev/contact-mail#v1.2.3",
+"@chrismitsdev/contact-mail": "github:chrismitsdev/contact-mail#v1.3.0",
 "@upstash/redis": "^1.41.1",
 "resend": "^6.43.0"
 ```
@@ -69,12 +69,20 @@ export const contactMailer = createContactMailer({
 
 ```ts
 // In the server action
-import {botSignal, clientIp, isSpamLike} from '@chrismitsdev/contact-mail'
+import {
+  botSignal,
+  clientIp,
+  isSpamLike,
+  isValidPhone,
+  normalizePhone
+} from '@chrismitsdev/contact-mail'
 import {headers} from 'next/headers'
 
 const signal = botSignal(formData)
 if (signal === 'honeypot') return successState // fake success: only bots
-// …Valibot schema, with check((text) => !isSpamLike(text), <message>) …
+// …Valibot schema, with check((text) => !isSpamLike(text), <message>) for the
+// message and transform(normalizePhone), check(isValidPhone, <message>) for
+// the phone …
 // Validation errors first, so an empty form sent quickly still shows them
 if (signal === 'too-fast') return tooFastState // "wait a moment, try again"
 const result = await contactMailer.send({
@@ -143,6 +151,9 @@ it('uses the package name as Redis prefix', () => {
 - **Content filter:** specific sales phrases, more than two links, or a
   sales word plus two other signals. Everyday words ("service", "offer",
   "Instagram") never count on their own.
+- **Phone numbers:** Greek (10 digits starting with 2 or 69, `+30` optional)
+  or any number with its country code (`+` or `00`). Bots tend to enter 10
+  random digits. Spaces, dashes and brackets are removed.
 
 ## Releasing
 
